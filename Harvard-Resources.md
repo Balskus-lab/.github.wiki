@@ -29,7 +29,7 @@ I need help adapting my code that runs on my local machine to run on the cluster
 I've gotten my data but I don't know the best software I should use to do X
 How can I set up a reproducible workflow in snakemake or nextflow?
 I'm not sure this software is doing what I think it's doing. Am I using it correctly?
-My data are in this format but I need to process it to this other format. How can I do that?
+I'm running into an issue with a bioinformatics software that I need help debugging
 ```
 
 **Other Balskus lab members** are helpful if you have questions about lab-maintained code, procedures, etc. Example questions:
@@ -37,3 +37,16 @@ My data are in this format but I need to process it to this other format. How ca
 Can you explain to me how lab_script_A works?
 How should I put my code on github?
 ```
+
+# How to get help
+
+The best way to get help from any of the above sources is to describe your problem as best as you can. The more work you put into describing your problem, the easier it is for others to help you. For example, if you are experiencing an issue with some script or software you are trying to run, here are some ways you can document what's going on:
+
+1. Error message
+2. What you expected to happen
+3. Command used
+4. Environment/context
+5. Minimal example
+
+The more removed a person is from your workflow in terms of subject matter expertise or context, the more information you should provide.
+
