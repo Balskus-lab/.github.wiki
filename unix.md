@@ -30,13 +30,13 @@ Make directory. In these examples, you are making a subdirectory named `dirname`
 %     mkdir ../subdir
 %     mkdir ~/otherdir
 ```
-#### more
+#### more (preview a text file)
 Quickly view a text file.  Press `space` to scroll down, and `Ctl-C` (yes, on Macs too) to quit viewing a big file.  For editing files in the terminal, emacs and vim are common choices (but have a steep learning curve.)  In these examples, you are looking at a file in your current directory (`filename.txt`) and one in your homedirectory (`otherfile.txt`).
 ```
 %     more filename.txt
 %     more ~/otherfile.txt
 ```
-#### head and tail
+#### head and tail (preview the top/bottom of a text file)
 Quickly view a selected portion of a text file.  These commands show the top (`head`) or bottom (`tail`) 15 lines of a given file (here `filename.txt`).  The number can be changed.
 ```
 %     head -n 15 filename.txt
@@ -72,7 +72,7 @@ Delete files.  Adding the -f option forces deletion through warnings; adding the
 %     rm *.txt
 %     rm -rf dirname
 ```
-#### directing output
+#### directing output (> and |)
 You can direct the results from text-producing commands into a text file using the right angle bracket (`>`). This takes all the GenBank files in a directory, looks for the LOCUS line in them, and puts a list of them the results in a text file:
 ```
 %     grep "LOCUS" *.gbk > gbk-list.txt
