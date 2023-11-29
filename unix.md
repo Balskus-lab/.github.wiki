@@ -1,6 +1,7 @@
 ## Unix
 ### super basic unix commands
 A few quick notes:  many of these commands can use certain special characters to do certain things.  Most will let you use "wildcards" to match multiple files or directories at once.  Use `*` to match any number of any character; use `?` to match a single character of any time.  The output of a given command can be "piped" into the next command using a pipe character - `|` - and can be directed to an output file of your choice using the right angle bracket - `>`.  You can chain together unrelated commands using `&&` or `;` (but for the first, if an earlier command fails, the rest will not run.)  Finally, `~` signifies your home directory location.  Note that if you are used to including spaces in filenames and folders, you will always need to include quotations around them (`"\your\badly named\directory"` and `"Bad filename.txt"`), because otherwise ~every command you use will break horribly.  Life will get much easier if you just use underscores (`_`) instead.  Similarly, consider including the date at the beginning of every filename in YYYYMMDD format, because your files will always show up in a predictable order.
+
 #### pwd (present working directory)
 Get your full current directory ("present working directory")
 ```
@@ -74,11 +75,11 @@ Delete files.  Adding the -f option forces deletion through warnings; adding the
 #### directing output
 You can direct the results from text-producing commands into a text file using the right angle bracket (`>`). This takes all the GenBank files in a directory, looks for the LOCUS line in them, and puts a list of them the results in a text file:
 ```
-grep "LOCUS" *.gbk > gbk-list.txt
+%     grep "LOCUS" *.gbk > gbk-list.txt
 ```
 You can pass things on to a following command too, using the pipe (`|`).  This looks for the same thing, but only shows you the top 5:
 ```
-grep "LOCUS" *.gbk | head -n 5
+%     grep "LOCUS" *.gbk | head -n 5
 ```
 #### emacs (text editor)
 Open a file in the terminal-friendly text editor emacs (it will make a file if one does not exist).  To save, `Ctl-x, Ctl-s`; to exit, `Ctl-x, Ctl-c` (my mnemonic:  execute save, execute close).  (Yes yes you can use vim, but are you actually gonna remember `:wq!`, let along whether or not you are in a mode that requires you to go for `Esc` first?)  
@@ -153,7 +154,7 @@ Have a ridiculous of output files and need to quantify them without crashing ls 
 ```
 List the number of subdirectories in your current directory?  Use `find` yet again:
 ```
-find . -maxdepth 0 -type d | wc -l
+%     find . -maxdepth 0 -type d | wc -l
 ```
 A way to delete .txt files with a size of < 50 bytes in a directory:
 ```
@@ -162,8 +163,8 @@ A way to delete .txt files with a size of < 50 bytes in a directory:
 #### sed (substituting things)
 Find-and-replace in one or more files without opening them (t
 ```
-sed -i '' "s/ID/locus_tag/g" genome.gbk
-sed -i '' "s/ID/locus_tag/g" *.gbk
+%     sed -i '' "s/ID/locus_tag/g" genome.gbk
+%     sed -i '' "s/ID/locus_tag/g" *.gbk
 ```
 Remove blankspace from the ends of lines with an in-place sed edit - note that this uses "regular expressions" ("[regex](https://www.gnu.org/software/sed/manual/html_node/Regular-Expressions.html)") to handle things more complicated than searching for a literal string of text (here it targets any number of blank spaces followed by the end of a line):
 ```
@@ -172,10 +173,10 @@ Remove blankspace from the ends of lines with an in-place sed edit - note that t
 #### while, for, if
 You can use loops at the command line.  This finds all GenBank files in a directory, grabs the accession and the first locus tag (to get the prefix), and outputs that info into a single final file.
 ```
-ls *.gbk > list.txt; while read line; do grep "ACCESSION" $line >  acc-temp.txt; grep -m 1 "locus_tag" "$line" | head -1 > loc-temp.txt; cat acc-temp.txt loc-temp.txt >> acc-loc.txt; done < list.txt
+%     ls *.gbk > list.txt; while read line; do grep "ACCESSION" $line >  acc-temp.txt; grep -m 1 "locus_tag" "$line" | head -1 > loc-temp.txt; cat acc-temp.txt loc-temp.txt >> acc-loc.txt; done < list.txt
 
-ls *.gbk > list.txt
-while read line; do
+%     ls *.gbk > list.txt
+%     while read line; do
 grep "ACCESSION" $line >  acc-temp.txt; 
 grep -m 1 "locus_tag" "$line" | head -1 > loc-temp.txt;
 cat acc-temp.txt loc-temp.txt >> acc-loc.txt;
@@ -184,7 +185,7 @@ done < list.txt
 ```
 This gets the total number of sequences in all fasta files in a directory
 ```
-for i in *; do grep -v ">" "$i" | wc | awk '{print $3-$1}'; done`
+%     for i in *; do grep -v ">" "$i" | wc | awk '{print $3-$1}'; done`
 ```
 
 You can find plenty of additional dumb bash tricks in the scripts, or with the help of Google & stackoverflow.
