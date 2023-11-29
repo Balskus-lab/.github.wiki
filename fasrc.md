@@ -18,9 +18,10 @@
 ##### GPU
 ##### etc
 ### Slurm
-#### Requesting resources
-#### Formatting script
-#### Submitting a job via sbatch
+#### Submitting a job via sbatch 
+##### Requesting resources
+##### Formatting scripts
+##### Managing jobs
 Submitting a job via slurm:
 ```
 %     sbatch yourScript.sh
