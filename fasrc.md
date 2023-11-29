@@ -1,9 +1,25 @@
 ## Working on the cluster
 ### Connecting
+#### ssh
+#### VDI
+#### ???
 ### Moving files
+#### command line
+#### samba
+#### ???
 ### Cluster areas
-### Nodes
+#### Home directory
+#### Holylabs
+#### Holyscratch
+#### Group server
+#### Nodes
+##### Login nodes
+##### Test
+##### GPU
+##### etc
 ### Slurm
+#### Requesting resources
+#### Formatting script
 #### Submitting a job via sbatch
 Submitting a job via slurm:
 ```
@@ -27,3 +43,4 @@ Cancelling a slurm job:
 %     scancel NNNNNN
 ```
 #### Running a job via salloc
+##### Requesting resources
