@@ -71,6 +71,15 @@ Delete files.  Adding the -f option forces deletion through warnings; adding the
 %     rm *.txt
 %     rm -rf dirname
 ```
+#### directing output
+You can direct the results from text-producing commands into a text file using the right angle bracket (`>`). This takes all the GenBank files in a directory, looks for the LOCUS line in them, and puts a list of them the results in a text file:
+```
+grep "LOCUS" *.gbk > gbk-list.txt
+```
+You can pass things on to a following command too, using the pipe (`|`).  This looks for the same thing, but only shows you the top 5:
+```
+grep "LOCUS" *.gbk | head -n 5
+```
 #### emacs (text editor)
 Open a file in the terminal-friendly text editor emacs (it will make a file if one does not exist).  To save, `Ctl-x, Ctl-s`; to exit, `Ctl-x, Ctl-c` (my mnemonic:  execute save, execute close).  (Yes yes you can use vim, but are you actually gonna remember `:wq!`, let along whether or not you are in a mode that requires you to go for `Esc` first?)  
 ```
@@ -123,6 +132,62 @@ alias lsz='ls --human-readable --size -1 -S --classify'
 alias lst='ls -t -1'
 ```
 Finally, one important note about most of the scripts: these are shell scripts that are essentially big, annotated sets of terminal commands.  They're written for [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)), and while they have some fancier components (if/then commands, for and while loops), they're still basically just a big bunch of terminal commands, generally executed after defining a few variables (directory locations and so on) at the beginning.  When troubleshooting things, you can often run components more or less line-by line. 
+### Weird commands for weird situations
+#### Extra info in directories
+A detailed sorted list with info about filesizes for a given filetype (here a GenBank (.gb) file):
+```
+%     ls -la *.gb
+```
+A quick (unsorted) version of `ls` that hides .txt files with a size of 0:
+```
+%     ls -1f *.txt | awk '{if ($5 != 0) print $9}' 
+```
+A version of the same that tells you the number of .txt files with a size > 0 that you have:
+```
+%     ls -1f *.txt | awk '{if ($5 != 0) print $9}' | wc -l
+```
+#### find (dealing with lots of files)
+Have a ridiculous of output files and need to quantify them without crashing ls (!)?  Change file suffix as appropriate and get your count here:
+```
+%     find . -maxdepth 1 -name '*.txt' | wc -l 
+```
+List the number of subdirectories in your current directory?  Use `find` yet again:
+```
+find . -maxdepth 0 -type d | wc -l
+```
+A way to delete .txt files with a size of < 50 bytes in a directory:
+```
+%     find . -name "*.txt" -type 'f' -size -50c -delete  
+```
+#### sed (substituting things)
+Find-and-replace in one or more files without opening them (t
+```
+sed -i '' "s/ID/locus_tag/g" genome.gbk
+sed -i '' "s/ID/locus_tag/g" *.gbk
+```
+Remove blankspace from the ends of lines with an in-place sed edit - note that this uses "regular expressions" ("[regex](https://www.gnu.org/software/sed/manual/html_node/Regular-Expressions.html)") to handle things more complicated than searching for a literal string of text (here it targets any number of blank spaces followed by the end of a line):
+```
+%     sed -i.bak 's/[[:blank:]]*$//' file.sh > file.sh
+```
+#### while, for, if
+You can use loops at the command line.  This finds all GenBank files in a directory, grabs the accession and the first locus tag (to get the prefix), and outputs that info into a single final file.
+```
+ls *.gbk > list.txt; while read line; do grep "ACCESSION" $line >  acc-temp.txt; grep -m 1 "locus_tag" "$line" | head -1 > loc-temp.txt; cat acc-temp.txt loc-temp.txt >> acc-loc.txt; done < list.txt
+
+ls *.gbk > list.txt
+while read line; do
+grep "ACCESSION" $line >  acc-temp.txt; 
+grep -m 1 "locus_tag" "$line" | head -1 > loc-temp.txt;
+cat acc-temp.txt loc-temp.txt >> acc-loc.txt;
+done < list.txt
+
+```
+This gets the total number of sequences in all fasta files in a directory
+```
+for i in *; do grep -v ">" "$i" | wc | awk '{print $3-$1}'; done`
+```
+
+You can find plenty of additional dumb bash tricks in the scripts, or with the help of Google & stackoverflow.
 ### External resources
 * the [missing semester](https://missing.csail.mit.edu/) of your CS education - Getting comfortable with the command line, version control, text editors, etc. can save so much time for actual computational work and data analysis!
 * [happy belly bioinformatics](https://astrobiomike.github.io/) - Approachable guides to [Unix](https://astrobiomike.github.io/unix/) and [R](https://astrobiomike.github.io/R/). More on it in a [publication.](https://jose.theoj.org/papers/10.21105/jose.00053)
