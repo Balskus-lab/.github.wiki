@@ -133,11 +133,17 @@ alias lsz='ls --human-readable --size -1 -S --classify'
 alias lst='ls -t -1'
 ```
 Finally, one important note about most of the scripts: these are shell scripts that are essentially big, annotated sets of terminal commands.  They're written for [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)), and while they have some fancier components (if/then commands, for and while loops), they're still basically just a big bunch of terminal commands, generally executed after defining a few variables (directory locations and so on) at the beginning.  When troubleshooting things, you can often run components more or less line-by line. 
-### Weird commands for weird situations
-#### Extra info in directories
-A detailed sorted list with info about filesizes for a given filetype (here a GenBank (.gb) file):
+### Fancier commands for more complex situations
+#### grep (look for text in files)
+You can think of grep as a filter that will look for simple text or more complicated regular expressions in text files - many files, if desired - without you having to open them all up.  The first one lists every locus tag for every GenBank file in a directory; the second will show every ferridoxin or flavodoxin hit in a specific GenBank file.
 ```
-%     ls -la *.gb
+%     grep "locus_tag" *.gbk 
+%     grep "f.*doxin" genome.gbk
+```
+#### ls (extra info)
+A detailed sorted list with info about filesizes for a given filetype (here a GenBank (.gb) file), with the sizes listed in a human-readable form:
+```
+%     ls -lah *.gb
 ```
 A quick (unsorted) version of `ls` that hides .txt files with a size of 0:
 ```
@@ -161,7 +167,7 @@ A way to delete .txt files with a size of < 50 bytes in a directory:
 %     find . -name "*.txt" -type 'f' -size -50c -delete  
 ```
 #### sed (substituting things)
-Find-and-replace in one or more files without opening them (t
+You can think of this tool as a filter - one you can use to find-and-replace text.  You can do this in one or more files without opening them.
 ```
 %     sed -i '' "s/ID/locus_tag/g" genome.gbk
 %     sed -i '' "s/ID/locus_tag/g" *.gbk
@@ -170,6 +176,11 @@ Remove blankspace from the ends of lines with an in-place sed edit - note that t
 ```
 %     sed -i.bak 's/[[:blank:]]*$//' file.sh > file.sh
 ```
+#### awk
+Like grep and sed, you can think of this as a filter that you can use to manipulate data from a text file.  It's... not all that easy to summarize, but it can be pretty handy.  E.g. this looks in a tab-delineated textfile for the second column of a file (here a BLAST results file) and returns that data as a sorted list.
+```
+%     awk  -F '\t' '{print $2}' blastResults.txt | sort -u > blastSeqID.txt
+```
 #### while, for, if
 You can use loops at the command line.  This finds all GenBank files in a directory, grabs the accession and the first locus tag (to get the prefix), and outputs that info into a single final file.
 ```
@@ -177,10 +188,10 @@ You can use loops at the command line.  This finds all GenBank files in a direct
 
 %     ls *.gbk > list.txt
 %     while read line; do
-grep "ACCESSION" $line >  acc-temp.txt; 
-grep -m 1 "locus_tag" "$line" | head -1 > loc-temp.txt;
-cat acc-temp.txt loc-temp.txt >> acc-loc.txt;
-done < list.txt
+       grep "ACCESSION" $line >  acc-temp.txt; 
+       grep -m 1 "locus_tag" "$line" | head -1 > loc-temp.txt;
+       cat acc-temp.txt loc-temp.txt >> acc-loc.txt;
+      done < list.txt
 
 ```
 This gets the total number of sequences in all fasta files in a directory
