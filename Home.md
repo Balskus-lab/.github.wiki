@@ -1,4 +1,4 @@
-Welcome to the .github wiki!
+A small wiki with general getting-started resources for computational work!
 
 ### resources
 * Working with [Unix](unix)
